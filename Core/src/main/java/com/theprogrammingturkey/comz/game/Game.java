@@ -686,8 +686,8 @@ public class Game
 
 	private void resetPlayer(Player player)
 	{
-		for(PotionEffectType t : PotionEffectType.values())
-			player.removePotionEffect(t);
+		for(org.bukkit.potion.PotionEffect effect : player.getActivePotionEffects())
+			player.removePotionEffect(effect.getType());
 
 		player.removePotionEffect(PotionEffectType.SPEED);
 		player.getInventory().clear();

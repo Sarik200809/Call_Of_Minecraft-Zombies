@@ -2,8 +2,8 @@ ext.buildnumber = 0
 if (System.getenv('BUILD_NUMBER') != null) {
     project.buildnumber = Integer.parseInt(System.getenv('BUILD_NUMBER'))
 } else {
-    project.buildnumber = 'DEV'
-    logger.lifecycle "No build number detected, setting to 0"
+    project.buildnumber = '26.3'
+    logger.lifecycle "No build number detected, using 26.3"
 }
 
 allprojects {
@@ -15,14 +15,19 @@ allprojects {
 subprojects {
     apply plugin: 'java'
 
-    sourceCompatibility = targetCompatibility = JavaLanguageVersion.of(8)
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
 
     repositories {
-        mavenLocal()
+        mavenCentral()
+        maven { url = 'https://repo.papermc.io/repository/maven-public/' }
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    //Ignore Java 8 warnings. Not much I can do here
+    options.encoding = 'UTF-8'
     options.compilerArgs += ['-Xlint:deprecation']
 }

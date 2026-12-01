@@ -59,7 +59,7 @@ public class PlayerListener implements Listener
 			Game game = GameManager.INSTANCE.getGame(player);
 			game.removePlayer(player);
 			player.removePotionEffect(PotionEffectType.BLINDNESS);
-			player.removePotionEffect(PotionEffectType.SLOW);
+			player.removePotionEffect(PotionEffectType.SLOWNESS);
 		}
 		for(Player pl : Bukkit.getOnlinePlayers())
 		{
